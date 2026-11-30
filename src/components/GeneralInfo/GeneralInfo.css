@@ -1,0 +1,1470 @@
+/* ============================================================
+   GeneralInfo.css — ENET'Com Landing Page
+   Full-page immersive layout using project design tokens.
+   ============================================================ */
+
+/* ---------- Page container ---------- */
+.general-info-container {
+  flex: 1 1 0%;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  position: relative;
+  z-index: 10;
+}
+
+/* Shared section wrapper */
+.gi-section {
+  width: 100%;
+  position: relative;
+}
+
+.gi-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 5rem);
+  width: 100%;
+}
+
+/* ============================================================
+   1. HERO
+   ============================================================ */
+.gi-hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  padding: 15rem 0 5rem;
+}
+
+.gi-hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1.15fr;
+  gap: clamp(2rem, 4vw, 5rem);
+  align-items: center;
+}
+
+/* Left: Text */
+.gi-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  z-index: 2;
+  margin-top: -3rem;
+}
+
+.gi-hero-badges {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.gi-badge {
+  font-weight: 800;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.gi-badge--navy {
+  background: rgba(0, 90, 156, 0.1);
+  color: var(--color-brand-navy);
+}
+
+.gi-badge--orange {
+  background: rgba(255, 140, 0, 0.12);
+  color: var(--color-brand-orange);
+}
+
+.gi-hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-brand-navy);
+  text-shadow: 0 8px 24px rgba(0, 90, 156, 0.15);
+}
+
+.gi-hero-title span {
+  display: block;
+  color: var(--color-brand-orange);
+  text-shadow: 0 8px 24px rgba(255, 140, 0, 0.2);
+}
+
+.gi-hero-intro {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #333333;
+  max-width: 520px;
+}
+
+.gi-hero-quick-facts {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.gi-quick-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-brand-navy);
+  background: rgba(0, 90, 156, 0.08);
+  border: 1px solid rgba(0, 90, 156, 0.1);
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.gi-quick-fact svg {
+  color: var(--color-brand-orange);
+  flex-shrink: 0;
+}
+
+.gi-hero-actions {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.gi-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.875rem 1.75rem 0.875rem 2.5rem;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.gi-hero-btn-asset {
+  position: absolute;
+  top: -16px;
+  left: -14px;
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(4px 12px 16px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.gi-hero-btn:hover .gi-hero-btn-asset {
+  transform: translateY(-4px) scale(1.05) rotate(-5deg);
+}
+
+.gi-hero-btn--primary {
+  background: var(--color-brand-orange);
+  color: white;
+  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.3);
+}
+
+.gi-hero-btn--primary:hover {
+  background: #e67e00;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 140, 0, 0.4);
+}
+
+.gi-hero-btn--secondary {
+  background: white;
+  color: var(--color-brand-navy);
+  border: 1.5px solid rgba(0, 90, 156, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding-left: 3.5rem;
+}
+
+.gi-hero-btn--secondary:hover {
+  border-color: var(--color-brand-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 90, 156, 0.1);
+}
+
+/* Right: Image */
+.gi-hero-visual {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 60vh, 620px);
+  border-radius: 28px;
+  clip-path: none;
+  box-shadow:
+    0 30px 60px rgba(0, 90, 156, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.gi-hero-visual-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.gi-hero-campus-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gi-hero-building-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: -80px;
+  height: 200%;
+  overflow: hidden;
+  border-radius: 0 0 0 28px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+  transition: filter 0.4s ease;
+}
+
+.gi-hero-visual:hover .gi-hero-building-wrapper {
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35));
+}
+
+.gi-hero-building-overflow {
+  position: absolute;
+  bottom: 0;
+  left: 45%;
+  transform: translateX(-50%);
+  width: 125%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Blob hover effects for hero visual */
+.gi-hero-visual .card-hover-blob {
+  z-index: 2;
+  width: 140px;
+}
+
+.gi-place-card .card-hover-blob {
+  z-index: 2;
+  width: 80px;
+}
+
+/* Position them further outward and add subtle blur */
+.gi-hero-visual .blob-top-left {
+  top: -50px;
+  left: -50px;
+  filter: blur(4px);
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.gi-place-card .blob-top-left {
+  top: -30px;
+  left: -30px;
+  filter: blur(3px);
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.gi-hero-visual .blob-top-right {
+  top: -50px;
+  right: -50px;
+  filter: blur(6px);
+  transform: scaleX(-1) translate(0, 0) rotate(0deg);
+}
+
+.gi-place-card .blob-top-right {
+  top: -30px;
+  right: -30px;
+  filter: blur(4px);
+  transform: scaleX(-1) translate(0, 0) rotate(0deg);
+}
+
+.gi-hero-visual .blob-bottom-right {
+  bottom: -50px;
+  right: -50px;
+  filter: blur(5px);
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.gi-place-card .blob-bottom-right {
+  bottom: -30px;
+  right: -30px;
+  filter: blur(4px);
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.gi-hero-visual:hover .blob-top-left,
+.gi-place-card:hover .blob-top-left {
+  opacity: 0.8;
+  transform: rotate(5deg) translate(10px, 10px);
+}
+
+.gi-hero-visual:hover .blob-top-right,
+.gi-place-card:hover .blob-top-right {
+  opacity: 0.75;
+  transform: scaleX(-1) rotate(-5deg) translate(10px, 10px);
+}
+
+.gi-hero-visual:hover .blob-bottom-right,
+.gi-place-card:hover .blob-bottom-right {
+  opacity: 0.7;
+  transform: rotate(-10deg) translate(-10px, -10px);
+}
+
+/* Floating stat overlay on the hero image */
+.gi-hero-overlay-stat {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.gi-mini-stat {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 0.875rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 80px;
+}
+
+.gi-mini-stat__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--color-brand-orange);
+  line-height: 1;
+}
+
+.gi-mini-stat__label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brand-navy);
+}
+
+.gi-iso-label {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--color-brand-navy);
+  letter-spacing: 0.05em;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================================
+   2. SECTION NAV — sticky pill bar
+   ============================================================ */
+.gi-section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(232, 235, 242, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .gi-section-nav {
+    display: none;
+  }
+}
+
+.gi-nav-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gi-nav-pill {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(0, 90, 156, 0.12);
+  color: var(--color-brand-navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.gi-nav-pill:hover {
+  border-color: var(--color-brand-navy);
+  background: rgba(0, 90, 156, 0.06);
+}
+
+.gi-nav-pill.is-active {
+  background: var(--color-brand-navy);
+  color: white;
+  border-color: var(--color-brand-navy);
+}
+
+/* ============================================================
+   3. AT A GLANCE
+   ============================================================ */
+.gi-glance {
+  padding: 6rem 0 0;
+}
+
+.gi-section-header {
+  margin-bottom: 3rem;
+}
+
+.gi-section-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand-orange);
+  margin-bottom: 0.75rem;
+}
+
+.gi-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: var(--color-brand-navy);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 16px rgba(0, 90, 156, 0.1);
+}
+
+.gi-section-subtitle {
+  color: #333333;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin-top: 0.75rem;
+  max-width: 640px;
+}
+
+/* Fact cards */
+.gi-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.gi-fact-card {
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-light-grey, rgba(0, 0, 0, 0.08));
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gi-fact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 90, 156, 0.08);
+}
+
+.gi-fact-card--wide {
+  grid-column: 1 / -1;
+}
+
+.gi-fact-card__label {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-brand-orange);
+  margin-bottom: 0.375rem;
+}
+
+.gi-fact-card__value {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-brand-navy);
+}
+
+/* Overview note paragraph */
+.gi-overview-note {
+  margin-top: 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #333333;
+  max-width: 780px;
+}
+
+/* Map block */
+.gi-map-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 5rem;
+}
+
+.gi-map-visual-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.gi-map-floating-pin {
+  position: absolute;
+  top: -65px;
+  right: -55px;
+  width: 140px;
+  opacity: 0.9;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.15));
+  pointer-events: none;
+}
+
+.gi-map-visual {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  height: 320px;
+}
+
+.gi-map-visual iframe,
+.gi-map-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: 0;
+}
+
+.gi-map-context h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-brand-navy);
+  margin-bottom: 0.75rem;
+}
+
+.gi-map-context p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333333;
+}
+
+.gi-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--color-brand-navy);
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.gi-map-btn:hover {
+  background: var(--color-brand-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+}
+
+/* ============================================================
+   4. CAMPUS & INFRASTRUCTURE
+   ============================================================ */
+.gi-infra {
+  padding: 7rem 0;
+}
+
+.gi-infra-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr;
+  gap: 3.5rem;
+  align-items: start;
+  margin-top: 5em;
+}
+
+/* Left column content */
+.gi-infra-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  border: 1px solid var(--color-light-grey, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+.gi-infra-summary {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #333333;
+  margin: 0;
+}
+
+.gi-infra-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gi-infra-bullets li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+  line-height: 1.5;
+}
+
+.gi-infra-bullets li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-brand-orange);
+  flex-shrink: 0;
+  transform: translateY(3px);
+}
+
+/* Right column photos */
+.gi-infra-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.gi-photo-placeholder {
+  height: 200px;
+  border-radius: 18px;
+  background: rgba(0, 90, 156, 0.04);
+  border: 2px dashed rgba(0, 90, 156, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #333333;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.gi-photo-placeholder svg {
+  color: var(--color-brand-navy);
+  opacity: 0.3;
+}
+
+/* ============================================================
+   4. ENGINEERING PROGRAMS (SCROLL STACK)
+============================================================ */
+.gi-programs {
+  position: relative;
+  overflow: visible;
+  background: transparent;
+}
+
+.gi-program-stack-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  padding: 3rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--color-light-grey, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Individual card colors (subtle gradients) */
+.program-gt {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 240, 255, 0.95) 100%);
+}
+
+.program-gec {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 230, 0.95) 100%);
+}
+
+.program-gii {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 250, 240, 0.95) 100%);
+}
+
+.program-idsd {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 235, 255, 0.95) 100%);
+}
+
+.gi-program-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gi-program-card-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--color-brand-navy);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 12px rgba(0, 90, 156, 0.1);
+}
+
+.gi-program-card-desc {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #333333;
+  margin-bottom: 2rem;
+  max-width: 90%;
+}
+
+.gi-program-card-specs {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.gi-program-specs-title {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--color-brand-orange);
+  margin-bottom: 0.5rem;
+}
+
+/* Decorative glass blobs */
+.gi-program-card-glass1,
+.gi-program-card-glass2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.gi-program-card-glass1 {
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  right: -80px;
+  background: var(--color-brand-orange);
+}
+
+.gi-program-card-glass2 {
+  width: 250px;
+  height: 250px;
+  bottom: -60px;
+  left: -40px;
+  background: var(--color-brand-blue);
+  opacity: 0.25;
+}
+
+@media (max-width: 768px) {
+  .gi-program-stack-card {
+    padding: 1.75rem;
+    border-radius: 24px;
+  }
+
+  .gi-program-card-title {
+    font-size: 1.5rem;
+  }
+
+  .gi-program-card-desc {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 100%;
+  }
+
+  .gi-program-card-glass1 {
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    right: -50px;
+  }
+
+  .gi-program-card-glass2 {
+    width: 150px;
+    height: 150px;
+    bottom: -40px;
+    left: -20px;
+  }
+}
+
+/* ============================================================
+   5. RESEARCH LABS
+   ============================================================ */
+.gi-research {
+  padding: 0rem 0 10rem 0;
+  background: transparent;
+}
+
+.gi-labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Natural up/down variation for the cards */
+.gi-lab-card:nth-child(1) {
+  margin-top: 0;
+}
+
+.gi-lab-card:nth-child(1) {
+  background: radial-gradient(circle at top right, rgba(255, 140, 0, 0.12) 0%, rgba(255, 255, 255, 0.6) 60%);
+}
+
+.gi-lab-card:nth-child(2) {
+  margin-top: 3.5rem;
+  background: radial-gradient(circle at bottom left, rgba(0, 90, 156, 0.12) 0%, rgba(255, 255, 255, 0.6) 60%);
+}
+
+.gi-lab-card:nth-child(3) {
+  margin-top: 1.5rem;
+  background: radial-gradient(circle at bottom right, rgba(255, 183, 3, 0.15) 0%, rgba(255, 255, 255, 0.6) 60%);
+}
+
+@media (max-width: 1024px) {
+  .gi-labs-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .gi-lab-card:nth-child(n) {
+    margin-top: 0;
+  }
+}
+
+.gi-lab-card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 90, 156, 0.08);
+  border-radius: 20px;
+  padding: 2rem 2.25rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gi-lab-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 90, 156, 0.1);
+}
+
+.gi-lab-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.gi-lab-acronym {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--color-brand-navy);
+  text-shadow: 0 4px 12px rgba(0, 90, 156, 0.1);
+}
+
+.gi-lab-name {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #333333;
+}
+
+.gi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4375rem;
+  /* Max 3 rows: 3 * (chip height) + 2 * (gap) */
+  max-height: calc(3 * (1.65rem + 2px) + 2 * 0.4375rem);
+  overflow: hidden;
+}
+
+.gi-chip {
+  background: rgba(0, 90, 156, 0.05);
+  border: 1px solid rgba(0, 90, 156, 0.1);
+  color: var(--color-brand-navy);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  padding: 0.375rem 0.875rem;
+  border-radius: 99px;
+  transition: background 0.2s;
+}
+
+.gi-chip:hover {
+  background: rgba(0, 90, 156, 0.1);
+}
+
+/* ============================================================
+   6. DEPARTMENTS — full-width navy band
+   ============================================================ */
+.gi-departments {
+  padding: 6rem 0;
+  background: var(--color-brand-navy);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle pattern overlay */
+.gi-departments::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(255, 140, 0, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.gi-departments .gi-section-label {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gi-departments .gi-section-title {
+  color: #fff;
+}
+
+.gi-depts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.gi-dept-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.gi-dept-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.gi-dept-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--color-brand-orange);
+  line-height: 1;
+}
+
+.gi-dept-name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.gi-dept-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.gi-dept-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 1.5rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.gi-dept-card:hover .gi-dept-link {
+  color: var(--color-brand-orange);
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   7. INNOVATION & ENTREPRENEURSHIP
+   ============================================================ */
+.gi-innovation {
+  padding: 7rem 0;
+}
+
+.gi-innovation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.gi-innovation-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 22px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+  line-height: 1.5;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  transform: translateZ(0);
+  /* Hardware acceleration */
+  will-change: transform;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gi-innovation-item:hover {
+  transform: translateZ(0) translateX(-8px) !important;
+  box-shadow: 0 8px 24px rgba(0, 90, 156, 0.07);
+}
+
+.gi-innovation-item:hover .gi-innovation-icon {
+  transform: scale(1.1);
+}
+
+.gi-innovation-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 140, 0, 0.1);
+  color: var(--color-brand-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   8. AROUND CAMPUS
+   ============================================================ */
+.gi-around {
+  padding: 7rem 0;
+  background: transparent;
+}
+
+.gi-places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: auto;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.gi-place-card {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform: translateZ(0);
+  /* Hardware acceleration to prevent lag */
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.gi-place-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 90, 156, 0.12);
+}
+
+.gi-place-card--featured {
+  grid-column: span 2;
+}
+
+.gi-place-card--featured .gi-place-img {
+  height: 280px;
+}
+
+.gi-place-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 22px 22px 0 0;
+  position: relative;
+  z-index: 1;
+}
+
+.gi-place-img-placeholder {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, rgba(0, 90, 156, 0.06) 0%, rgba(0, 90, 156, 0.02) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand-navy);
+  opacity: 0.3;
+  border-radius: 22px 22px 0 0;
+}
+
+.gi-place-body {
+  padding: 1.5rem 1.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.gi-place-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-brand-navy);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 12px rgba(0, 90, 156, 0.1);
+}
+
+.gi-place-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #333333;
+}
+
+/* Essentials bar */
+.gi-essentials-bar {
+  background: var(--color-brand-navy);
+  border-radius: 22px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 90, 156, 0.18);
+}
+
+.gi-essentials-title {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.gi-essentials-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.gi-essentials-chips span {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 0.625rem 1.25rem;
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.gi-essentials-chips span:hover {
+  background: #fff;
+  color: var(--color-brand-navy);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   9. WHY ENET'COM
+   ============================================================ */
+.gi-why {
+  padding: 7rem 0;
+}
+
+.gi-reasons-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.gi-reason {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.5rem 1.75rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-light-grey, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gi-reason:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 90, 156, 0.07);
+}
+
+.gi-reason__num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 140, 0, 0.1);
+  color: var(--color-brand-orange);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.125rem;
+}
+
+.gi-reason__text {
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+}
+
+/* ============================================================
+   10. BOTTOM CTA
+   ============================================================ */
+.gi-cta {
+  padding: 3rem 0 5rem;
+  text-align: center;
+}
+
+.gi-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-brand-navy);
+  margin-bottom: 1.5rem;
+}
+
+.gi-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-brand-orange);
+  color: #fff;
+  padding: 1rem 2.5rem;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.25);
+}
+
+.gi-cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(255, 140, 0, 0.35);
+  background: var(--color-brand-orange-dark);
+}
+
+/* ============================================================
+   RESPONSIVE — Laptops & Short Screens
+   ============================================================ */
+@media (max-width: 1600px),
+(max-height: 900px) {
+  .gi-hero-inner {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+  }
+
+  .gi-hero-visual {
+    height: clamp(400px, 55vh, 560px);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — Tablets
+   ============================================================ */
+@media (max-width: 1024px) {
+  .gi-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .gi-hero-text {
+    margin-top: 0;
+  }
+
+  .gi-hero-visual {
+    height: 380px;
+  }
+
+  .gi-hero-building-wrapper {
+    display: none;
+  }
+
+  .gi-hero-visual-clip {
+    border-radius: 28px;
+  }
+
+  .gi-map-row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .gi-infra-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .gi-depts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gi-places-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gi-place-card--featured {
+    grid-column: span 2;
+  }
+
+  .gi-reasons-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile
+   ============================================================ */
+@media (max-width: 640px) {
+  .gi-hero {
+    min-height: auto;
+    padding: 2rem 0 3rem;
+  }
+
+  .gi-hero-visual {
+    height: 260px;
+  }
+
+  .gi-hero-visual .card-hover-blob {
+    width: 80px;
+  }
+
+  .gi-hero-actions {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .gi-hero-btn {
+    justify-content: center;
+    width: 100%;
+    padding-left: 1.75rem;
+  }
+
+  .gi-hero-overlay-stat {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .gi-mini-stat {
+    padding: 0.625rem 0.875rem;
+    min-width: 64px;
+  }
+
+  .gi-mini-stat__num {
+    font-size: 1.125rem;
+  }
+
+  .gi-section-nav {
+    padding: 0.5rem 0;
+  }
+
+  .gi-nav-pills {
+    gap: 0.375rem;
+  }
+
+  .gi-nav-pill {
+    font-size: 0.6875rem;
+    padding: 0.375rem 0.875rem;
+  }
+
+  .gi-glance,
+  .gi-infra,
+  .gi-research,
+  .gi-innovation,
+  .gi-around,
+  .gi-why {
+    padding: 4rem 0;
+  }
+
+  .gi-departments {
+    padding: 4rem 0;
+  }
+
+  .gi-depts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gi-places-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gi-place-card--featured {
+    grid-column: span 1;
+  }
+
+  .gi-place-card--featured .gi-place-img {
+    height: 200px;
+  }
+
+  .gi-infra-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .gi-hero-quick-facts {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General Information — ENET'Commence</title>
+  <meta name="description" content="Everything you need to know about ENET'Com — the National School of Electronics and Telecommunications of Sfax: campus, labs, departments, and life around the Technopôle.">
+  <meta property="og:title" content="ENET'Com General Information">
+  <meta property="og:description" content="Campus, research labs, engineering departments, and life around the Technopôle de Sfax.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF3E8;
+      --card: #FFFFFF;
+      --tint: #EDF4FB;
+      --lab-bg: #F6FAFE;
+      --blue: #005A9C;
+      --ink: #23395B;
+      --ink-2: #5A6B85;
+      --ink-3: #3E5273;
+      --label: #8FA3C2;
+      --orange: #FF8C00;
+      --orange-hover: #E67E00;
+      --orange-tint: #FDEBD7;
+      --orange-deep: #7A4A12;
+      --blue-tint: #D9E9F8;
+      --border-cream: #F0E6D6;
+      --border-sand: #E3D9C8;
+      --border-ice: #E7EFF9;
+      --dept-num: #FFB25C;
+      --shadow: 0 2px 10px rgba(0, 90, 156, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-hover); text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 0 0 10px 0;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 0; color: #fff; text-decoration: none; }
+
+    /* ---------- Sticky header ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-cream);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .topbar__home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--orange);
+    }
+    .topbar__sep { color: #D8CBB8; }
+    .topbar__current { font-weight: 700; font-size: 14px; color: var(--ink); }
+
+    /* ---------- Layout ---------- */
+    .wrap { max-width: 880px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: 48px; padding-bottom: 8px; }
+    .hero__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .badge {
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge--blue { background: var(--blue-tint); color: var(--blue); }
+    .badge--orange { background: var(--orange-tint); color: var(--orange-hover); }
+    .hero h1 {
+      font-weight: 800;
+      font-size: clamp(30px, 6vw, 44px);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      color: var(--blue);
+    }
+    .hero__intro {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin: 0;
+      max-width: 640px;
+      text-wrap: pretty;
+    }
+    .hero__img {
+      margin-top: 28px;
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    /* ---------- Section nav ---------- */
+    .section-nav { padding-top: 24px; padding-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .section-nav a {
+      background: var(--card);
+      border: 1.5px solid var(--border-sand);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    .section-nav a:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .section-nav a.is-active { border-color: var(--blue); background: var(--blue-tint); }
+
+    /* ---------- Content ---------- */
+    main { padding-top: 24px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px; }
+    section[id] { scroll-margin-top: 76px; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border-cream);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .card h2 { font-weight: 800; font-size: 26px; margin: 0 0 20px; color: var(--blue); }
+    .card h2.tight { margin-bottom: 6px; }
+    .card .lede { margin: 0 0 20px; font-size: 15px; color: var(--ink-2); }
+
+    /* At a glance */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .fact { background: var(--tint); border-radius: 14px; padding: 18px 20px; }
+    .fact--wide { grid-column: 1 / -1; }
+    .fact__label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--label);
+      margin-bottom: 6px;
+    }
+    .fact__value { font-weight: 700; font-size: 15px; line-height: 1.45; }
+    .overview-note { margin: 20px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink-3); text-wrap: pretty; }
+    .map-img { margin-top: 16px; width: 100%; height: 300px; object-fit: cover; border-radius: 14px; }
+
+    /* Bullet lists */
+    .bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px 20px;
+    }
+    .bullets--wide { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .bullets li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+    .bullets li::before { content: "•"; color: var(--orange); font-weight: 800; }
+
+    /* Infrastructure photos */
+    .infra-photos { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .photo-soon {
+      height: 200px;
+      border-radius: 14px;
+      background: var(--tint);
+      border: 1.5px dashed var(--blue-tint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--label);
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+    }
+    .callout {
+      margin-top: 20px;
+      background: var(--orange-tint);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .callout__title { font-weight: 800; color: var(--orange-hover); font-size: 16px; white-space: nowrap; }
+    .callout__body { font-size: 14px; line-height: 1.6; color: var(--orange-deep); flex: 1 1 260px; }
+
+    /* Research labs */
+    .labs { display: flex; flex-direction: column; gap: 14px; }
+    .lab {
+      border: 1.5px solid var(--border-ice);
+      background: var(--lab-bg);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .lab__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .lab__acronym { font-weight: 800; font-size: 20px; color: var(--blue); }
+    .lab__name { font-weight: 700; font-size: 14px; color: var(--ink-2); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--blue-tint);
+      color: var(--ink-3);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .chip--ice { background: var(--lab-bg); }
+
+    /* Departments */
+    .card--blue { background: var(--blue); border: none; border-radius: 20px; padding: 32px; box-shadow: var(--shadow); }
+    .card--blue h2 { color: #fff; margin: 0 0 20px; font-weight: 800; font-size: 26px; }
+    .depts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .dept {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dept__num { font-weight: 800; font-size: 28px; color: var(--dept-num); }
+    .dept__name { color: #fff; font-weight: 700; font-size: 15px; line-height: 1.4; }
+
+    /* Around campus */
+    .around-intro { margin: 0 0 20px; font-size: 15px; color: var(--ink-3); text-wrap: pretty; }
+    .places { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .place { background: var(--tint); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .place__img { height: 140px; width: 100%; object-fit: cover; }
+    .place__img--soon {
+      height: 140px;
+      background: linear-gradient(135deg, var(--blue-tint), var(--tint));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+    }
+    .place__body { padding: 18px 22px; }
+    .place__title { font-weight: 800; font-size: 16px; color: var(--blue); margin-bottom: 6px; }
+    .place__desc { font-size: 14px; line-height: 1.6; color: var(--ink-3); }
+    .essentials { margin-top: 16px; background: var(--tint); border-radius: 14px; padding: 20px 22px; }
+    .essentials__title { font-weight: 800; font-size: 16px; color: var(--blue); margin-bottom: 8px; }
+
+    /* Why */
+    .reasons { display: flex; flex-direction: column; gap: 10px; }
+    .reason { display: flex; gap: 14px; align-items: baseline; }
+    .reason__num {
+      flex: none;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--orange-tint);
+      color: var(--orange-hover);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(4px);
+    }
+    .reason__text { font-size: 15.5px; line-height: 1.6; font-weight: 600; color: var(--ink-3); }
+
+    /* Footer CTA */
+    .cta { text-align: center; padding-top: 24px; }
+    .cta p { font-weight: 800; font-size: 22px; color: var(--blue); margin: 0 0 14px; }
+    .cta__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      transition: background-color 150ms ease-out;
+    }
+    .cta__btn:hover { background: var(--orange-hover); color: #fff; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .card, .card--blue { padding: 24px 20px; }
+      .hero { padding-top: 32px; }
+      .hero__img { height: 240px; }
+      .infra-photos { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <header class="topbar">
+    <a class="topbar__home" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      ENET'Commence
+    </a>
+    <span class="topbar__sep" aria-hidden="true">/</span>
+    <span class="topbar__current">General Information</span>
+  </header>
+
+  <section class="wrap hero" aria-label="Introduction">
+    <div class="hero__badges">
+      <span class="badge badge--blue">Official Document</span>
+      <span class="badge badge--orange">University of Sfax</span>
+    </div>
+    <h1>ENET'Com General Information</h1>
+    <p class="hero__intro">Everything you need to know about the National School of Electronics and Telecommunications of Sfax — campus, labs, departments, and life around the Technopôle.</p>
+    <img class="hero__img" src="img/campus.webp" width="1200" height="899" fetchpriority="high" alt="Main building of the ENET'Com campus in Sfax">
+  </section>
+
+  <nav class="wrap section-nav" aria-label="Page sections">
+    <a href="#overview">Overview</a>
+    <a href="#infrastructure">Campus &amp; Infrastructure</a>
+    <a href="#research">Research Labs</a>
+    <a href="#departments">Departments</a>
+    <a href="#ecosystem">Innovation Ecosystem</a>
+    <a href="#around">Around Campus</a>
+    <a href="#why">Why ENET'Com</a>
+  </nav>
+
+  <main class="wrap" id="main">
+
+    <section id="overview" class="card">
+      <h2>At a Glance</h2>
+      <div class="facts">
+        <div class="fact">
+          <div class="fact__label">Full name</div>
+          <div class="fact__value">National School of Electronics and Telecommunications of Sfax (ENET'Com)</div>
+        </div>
+        <div class="fact">
+          <div class="fact__label">Established</div>
+          <div class="fact__value">2002</div>
+        </div>
+        <div class="fact">
+          <div class="fact__label">Affiliation</div>
+          <div class="fact__value">University of Sfax</div>
+        </div>
+        <div class="fact">
+          <div class="fact__label">Supervision</div>
+          <div class="fact__value">Ministry of Higher Education and Scientific Research</div>
+        </div>
+        <div class="fact fact--wide">
+          <div class="fact__label">Location</div>
+          <div class="fact__value">Technopôle de Sfax, Route de Tunis Km 11, Cité El Ons, 3018 Sfax</div>
+        </div>
+      </div>
+      <p class="overview-note">ENET'Com is a public engineering school within the Sfax Technopole. This strategic location gives students and researchers direct proximity to research centers, academic structures, and collaborative spaces.</p>
+      <img class="map-img" src="img/location-map.webp" width="1334" height="683" loading="lazy" alt="Map showing the location of ENET'Com inside the Technopôle de Sfax, Route de Tunis Km 11">
+    </section>
+
+    <section id="infrastructure" class="card">
+      <h2 class="tight">Campus &amp; Academic Infrastructure</h2>
+      <p class="lede">Modern facilities across the campus:</p>
+      <ul class="bullets">
+        <li>Large lecture hall (amphitheater)</li>
+        <li>33 practical laboratories</li>
+        <li>Project room</li>
+        <li>Meeting room</li>
+        <li>Library and reading room</li>
+        <li>Thesis room</li>
+        <li>Student health unit</li>
+        <li>Sociocultural room</li>
+        <li>Green spaces for events and activities</li>
+        <li>Refreshment bar (cafeteria)</li>
+        <li>Administrative and faculty offices</li>
+      </ul>
+      <div class="infra-photos">
+        <div class="photo-soon" role="img" aria-label="Photo of a practical laboratory coming soon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.7 18a2 2 0 0 0 1.8 3h11a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 14h9"/></svg>
+          Practical laboratories<br>Photo coming soon
+        </div>
+        <div class="photo-soon" role="img" aria-label="Photo of the library and amphitheater coming soon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Library &amp; amphitheater<br>Photo coming soon
+        </div>
+      </div>
+      <div class="callout">
+        <span class="callout__title">4C Center</span>
+        <span class="callout__body">Career &amp; Certification Center dedicated to employability, soft skills, entrepreneurship, and professional certifications.</span>
+      </div>
+    </section>
+
+    <section id="research" class="card">
+      <h2 class="tight">Research Laboratories</h2>
+      <p class="lede">ENET'Com hosts three main research structures:</p>
+      <div class="labs">
+        <article class="lab">
+          <div class="lab__head">
+            <span class="lab__acronym">ESSE</span>
+            <span class="lab__name">Advanced Electronic Systems and Sustainable Energy Laboratory</span>
+          </div>
+          <div class="chips">
+            <span class="chip">Analog &amp; RF electronics</span>
+            <span class="chip">Embedded systems</span>
+            <span class="chip">Renewable energy</span>
+            <span class="chip">Electric vehicles</span>
+            <span class="chip">Smart transportation</span>
+            <span class="chip">e-Health</span>
+            <span class="chip">Precision agriculture</span>
+            <span class="chip">Energy management</span>
+          </div>
+        </article>
+        <article class="lab">
+          <div class="lab__head">
+            <span class="lab__acronym">NTS'Com</span>
+            <span class="lab__name">New Telecommunication Technologies and Systems Laboratory</span>
+          </div>
+          <div class="chips">
+            <span class="chip">Telecommunications</span>
+            <span class="chip">5G / 6G</span>
+            <span class="chip">IoT</span>
+            <span class="chip">Artificial Intelligence</span>
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Cloud Computing</span>
+            <span class="chip">Big Data</span>
+            <span class="chip">Blockchain</span>
+            <span class="chip">Wireless networks</span>
+          </div>
+        </article>
+        <article class="lab">
+          <div class="lab__head">
+            <span class="lab__acronym">ATISP</span>
+            <span class="lab__name">Advanced Technologies for Image and Signal Processing Research Unit</span>
+          </div>
+          <div class="chips">
+            <span class="chip">Image processing</span>
+            <span class="chip">Signal processing</span>
+            <span class="chip">AI</span>
+            <span class="chip">Computer vision</span>
+            <span class="chip">Biomedical signal analysis</span>
+            <span class="chip">Pattern recognition</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="departments" class="card--blue">
+      <h2>Engineering Departments</h2>
+      <div class="depts">
+        <div class="dept">
+          <span class="dept__num" aria-hidden="true">01</span>
+          <span class="dept__name">Telecommunications</span>
+        </div>
+        <div class="dept">
+          <span class="dept__num" aria-hidden="true">02</span>
+          <span class="dept__name">Electronics</span>
+        </div>
+        <div class="dept">
+          <span class="dept__num" aria-hidden="true">03</span>
+          <span class="dept__name">Industrial Computer Engineering</span>
+        </div>
+        <div class="dept">
+          <span class="dept__num" aria-hidden="true">04</span>
+          <span class="dept__name">Mathematics and Decision Informatics</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="card">
+      <h2 class="tight">Innovation &amp; Entrepreneurship</h2>
+      <p class="lede">Students benefit from:</p>
+      <ul class="bullets bullets--wide">
+        <li>4C Center (career &amp; certifications)</li>
+        <li>Industry-sponsored internships</li>
+        <li>End-of-study industrial projects (PFE)</li>
+        <li>International mobility opportunities</li>
+        <li>Partnerships with national and international companies</li>
+        <li>Innovation and entrepreneurship programs</li>
+        <li>IEEE Student Branch and technical chapters (EMBS, CS, RAS, WIE…)</li>
+      </ul>
+    </section>
+
+    <section id="around" class="card">
+      <h2 class="tight">Around Campus</h2>
+      <p class="around-intro">Located inside Technopôle de Sfax, students have direct access to tech companies, engineering firms, ICT startups, incubators, and research collaborations.</p>
+      <div class="places">
+        <article class="place">
+          <img class="place__img" src="img/technopole.webp" width="640" height="480" loading="lazy" alt="Technopôle d'El Ons building">
+          <div class="place__body">
+            <div class="place__title">Technopôle d'El Ons</div>
+            <div class="place__desc">Research centers in computing, multimedia and digital processing, an electronics training center, a startup incubator and IT firms (e.g. Telnet).</div>
+          </div>
+        </article>
+        <article class="place">
+          <img class="place__img" src="img/mall-of-sfax.webp" width="679" height="452" loading="lazy" alt="Mall of Sfax exterior">
+          <div class="place__body">
+            <div class="place__title">Mall of Sfax</div>
+            <div class="place__desc">130+ shops, hypermarket, food court and leisure zones on the main road — free wifi, parking, post office and banks.</div>
+          </div>
+        </article>
+        <article class="place">
+          <div class="place__img--soon" role="img" aria-label="Photo of Iyed Collab coming soon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="place__body">
+            <div class="place__title">Iyed Collab</div>
+            <div class="place__desc">A young coworking and community hub behind the Mall of Sfax, part of the technopole's entrepreneurial ecosystem.</div>
+          </div>
+        </article>
+        <article class="place">
+          <div class="place__img--soon" role="img" aria-label="Photo of Djagora Fablab coming soon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="place__body">
+            <div class="place__title">Djagora Fablab</div>
+            <div class="place__desc">A digital fabrication workshop in the Entrepreneurship Village (Sakiet Ezzit), supporting startups, training and prototyping since 2019.</div>
+          </div>
+        </article>
+        <article class="place">
+          <img class="place__img" src="img/cafe.webp" width="408" height="615" loading="lazy" alt="The Dineway restaurant storefront on Route de Tunis">
+          <div class="place__body">
+            <div class="place__title">Cafés &amp; restaurants</div>
+            <div class="place__desc">Rachfa Coffee near Cité El Ons and The Dineway on Route de Tunis Km 10, among many others.</div>
+          </div>
+        </article>
+      </div>
+      <div class="essentials">
+        <div class="essentials__title">Everyday essentials nearby</div>
+        <div class="chips">
+          <span class="chip chip--ice">Banks &amp; ATMs</span>
+          <span class="chip chip--ice">Pharmacies</span>
+          <span class="chip chip--ice">Student housing</span>
+          <span class="chip chip--ice">Public transportation</span>
+          <span class="chip chip--ice">Sports facilities</span>
+          <span class="chip chip--ice">Medical services</span>
+          <span class="chip chip--ice">Shopping &amp; convenience stores</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="card">
+      <h2>Why ENET'Com Stands Out</h2>
+      <div class="reasons">
+        <div class="reason">
+          <span class="reason__num" aria-hidden="true">1</span>
+          <span class="reason__text">Specialized engineering education in electronics, telecommunications, industrial computing, and data engineering.</span>
+        </div>
+        <div class="reason">
+          <span class="reason__num" aria-hidden="true">2</span>
+          <span class="reason__text">Strong research activity with specialized laboratories.</span>
+        </div>
+        <div class="reason">
+          <span class="reason__num" aria-hidden="true">3</span>
+          <span class="reason__text">Modern teaching and laboratory infrastructure.</span>
+        </div>
+        <div class="reason">
+          <span class="reason__num" aria-hidden="true">4</span>
+          <span class="reason__text">Strategic location within the Sfax Technopole innovation ecosystem.</span>
+        </div>
+        <div class="reason">
+          <span class="reason__num" aria-hidden="true">5</span>
+          <span class="reason__text">Active collaboration with industry and international partners.</span>
+        </div>
+        <div class="reason">
+          <span class="reason__num" aria-hidden="true">6</span>
+          <span class="reason__text">Dynamic student life supported by clubs, competitions, and organizations such as IEEE.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-label="Back to platform">
+      <p>Imagine yourself here. Join ENET'Com!</p>
+      <a class="cta__btn" href="/">Back to ENET'Commence
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    // Scroll spy: highlight the section-nav pill for the section in view.
+    (function () {
+      var links = document.querySelectorAll('.section-nav a[href^="#"]');
+      if (!('IntersectionObserver' in window) || !links.length) return;
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+      var current = null;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var link = byId[entry.target.id];
+          if (!link || link === current) return;
+          if (current) current.classList.remove('is-active');
+          link.classList.add('is-active');
+          current = link;
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      Object.keys(byId).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
